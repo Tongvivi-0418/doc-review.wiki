@@ -9,7 +9,7 @@ When a stable diffusion task is actually deployed, it needs to support multi-sha
 
 **Problem 2**: Multiple-graph compilation that started when the online service is launched takes a long time. The user reported that the CPU of the online machine is relatively weak, and the compilation is slow. They hope that the offline compilation can be done well, and it can be directly loaded and used online. Because the compilation is triggered by the predictive interface, stable diffusion UNet compiles 9 graphs (6.5s each, 58.5s in total) and executes 9 input inferences, with a total time of about 150s (tested on Oneflow 15 machine).
 
-**Solution 2**: offline compilation is supported, and the runtime state such as the execution plan after graph compilation is saved. After compiling once, all online services can load the compilation results and use them. Using graph loading, stable diffusion UNet loads 9 graphs, each less than 1s, a total of about 8s, while it took 150s before.
+**Solution 2**: Support offline compilation and save the runtime state such as the execution plan after graph compilation. After compiling once, all online services can load the compilation results and use them. Using graph loading, stable diffusion UNet loads 9 graphs, each less than 1s, a total of about 8s, while it took 150s before.
 
 The above methods **applicable to scenarios where the input shape of online inference is limited** can significantly reduce GPU memory and compilation time. Suitable for optimizing online services that are limited to a few input sizes.
 
