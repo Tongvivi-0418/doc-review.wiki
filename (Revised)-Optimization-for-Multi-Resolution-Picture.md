@@ -1,6 +1,6 @@
 This topic introduces two problems encountered by multi-shape input (Multi-Resolution Picture) and corresponding solutions, and provides detailed usage instructions.
 
-## Two sub-problems encountered by multi-shape input and corresponding solutions
+## Two problems and corresponding solutions
 When a stable diffusion task is actually deployed, it needs to support multi-shape inference. Currently, one graph for each shape is used to implement it. An actual user needs 9 types of input, corresponding to 9 graphs. There are two problems with using multiple graphs.
 
 **Problem 1**: Constant folding of the newly generated tensor and no sharing between multiple graphs result in redundant overhead. For each graph whose input is different but otherwise the same, the compilation will perform constant folding which will calculate the constants that have nothing to do with the input at compile time, so there is no need to calculate at runtime. The problem is that a new tensor will be generated, and each graph generating its own new tensor will lead to redundancy between multiple graphs.
