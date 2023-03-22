@@ -14,19 +14,17 @@ When a stable diffusion task is actually deployed, it needs to support multi-sha
 The above methods **applicable to scenarios where the input shape of online inference is limited** can significantly reduce GPU memory and compilation time. Suitable for optimizing online services that are limited to a few input sizes.
 
 ## Instructions for usage
-Follow the readme to install the latest version diffusers of Oneflow: https://github.com/Oneflow-Inc/diffusers
+1. Follow the readme to install the latest version diffusers of Oneflow: https://github.com/Oneflow-Inc/diffusers
 
-Then you can run the test:
+2. Then you can run the test:
 ```
 python3 diffusers/examples/text_to_image_graph_load.py
 ```
 
 ### Compile and share between graphs with different input shapes but the same parameters
-Just turn on `pipe.enable_graph_share_mem()`;
-
-After opening, multiple graphs with different input shapes but the same parameters can share:
+Turn on `pipe.enable_graph_share_mem()`, and multiple graphs with different input shapes but the same parameters can share:
 - Compiled pass optimization results;
-- Constant folded parameters;
+- Constant folded parameters.
 
 This can save memory and compile time. In addition, sorting the input shape from large to small to trigger graph compilation can make the memory-sharing effect of the activation part better and further reduce the memory.
 
