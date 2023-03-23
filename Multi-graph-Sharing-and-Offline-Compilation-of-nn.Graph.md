@@ -1,6 +1,6 @@
 To reduce the redundant overhead caused by constant folding of newly generated tensor and shorten multi-graph compilation time, nn.Graph supports multi-graph sharing and offline compilation through dynamic input shape in the cache.
 
-## nn.Graph run with dynamic input shape by the cache
+## Run with dynamic input shape by the cache
 OneFlow's nn.Graph supports enabling dynamic input shape by using the with_dynamic_input_shape() decorator. This allows nn.Graph to automatically determine the graph shape at runtime based on the size of the input tensor.
 
 nn.Graph can recompile each new shape size and the compiled result is cached, and the compiled result can be directly reused when the same shape is inputted. Multiple cached compiled graphs support memory sharing. The default number of cached graphs is 10, which can be configured via the size parameter.
@@ -30,12 +30,11 @@ linear_g(x_with_shape1)
 
 #### Config cache size
 The multi-graph caching mechanism supports setting the cache size, and the default cache size is 10.
+
 ```python
-define graph (with dynamic input shape)
-```python
-import oneflow as flow
+# [New] config cache size with the size parameter
 class LinearGraph(flow.nn.Graph):
-    # [New] config cache size with size parameter
+    # [New] enable dynamic input shape and config cache size by using with_dynamic_input_shape()
     @flow.nn.Graph.with_dynamic_input_shape(size=8)
     def __init__(self):
         super().__init__()
