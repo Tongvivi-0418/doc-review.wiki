@@ -40,7 +40,7 @@ The graph cached under the graph cache of the previous pipe is stored under grap
 #### Load the graph and use
 Execute `pipe.load_graph(graph_save_path, compile_unet=True, compile_vae=True)`.
 
-The previously saved cache will be restored. In this way, the previously saved graph is loaded into the graph cache of the pipe, and when the pipe is called for inference later, it will hit the cache of the graph, thus avoiding compilation;
+The previously saved cache will be restored. In this way, the previously saved graph is loaded into the graph cache of the pipe, and when the pipe is called for inference later, it will hit the cache of the graph, thus avoiding compilation.
 
 ### Here is a test case
 You can run through to verify this feature: https://github.com/Oneflow-Inc/diffusers/blob/main/examples/text_to_image_graph_load.py
