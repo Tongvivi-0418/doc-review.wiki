@@ -47,7 +47,7 @@ class LinearGraph(flow.nn.Graph):
 
 ## Save and load nn.Graph with dynamic input shape
 nn.Graph also supports save and load compiled graphs, and loading graphs can be executed directly without compiling.
-### Save 
+#### Save 
 ```python
 class LinearGraph(flow.nn.Graph):
     @flow.nn.Graph.with_dynamic_input_shape()
@@ -70,7 +70,7 @@ state_dict = linear_g.runtime_state_dict()
 flow.save(state_dict, filename)
 ```
 
-### Load 
+#### Load 
 ```python
 linear_g = LinearGraph()
 
