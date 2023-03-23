@@ -20,7 +20,7 @@ python3 diffusers/examples/text_to_image_graph_load.py
 - Compiled pass optimization results;
 - Constant folded parameters.
 
-This can save memory and compile time. In addition, sorting the input shape from large to small to trigger graph compilation can make the memory-sharing effect of the activation part better and further reduce the memory.
+> **Note**: Sorting the input shape from large to small to trigger graph compilation can make the memory-sharing effect of the activation part better and further reduce the memory.
 
 ### Problem 2
 Multiple-graph compilation that started when the online service is launched takes a long time.
@@ -38,8 +38,9 @@ To compile and save graph:
 1. Turn on `pipe.enable_save_graph()`;
 2. Call pipe to generate images, which will trigger compilation and cache the compilation results;
 3. Call `pipe.save_graph(graph_save_path)` to save the graph.
+The cached compilation results will be saved at this time.
 
-The cached compilation results will be saved at this time; note that the graph_save_path folder needs to already exist. The graph cached under the graph cache of the previous pipe is stored under graph_save_path.
+> **Note**: The graph_save_path folder needs to already exist, and the graph cached under the graph cache of the previous pipe is stored under graph_save_path.
 
 To load the graph and use:
 
