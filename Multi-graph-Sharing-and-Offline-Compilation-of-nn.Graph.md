@@ -44,7 +44,7 @@ class LinearGraph(flow.nn.Graph):
 ```
 
 ## Save and load nn.Graph with dynamic input shape
-nn.Graph also supports saving and loading compiled graphs, and the loading can be executed directly without compiling. OneFlow's nn.Graph supports obtaining the state dictionary of compiled graphs, and thus the graphs can be reloaded for future use.
+OneFlow's nn.Graph also supports saving and loading compiled graphs, and the loading can be executed directly without compiling. This makes it possible to obtain the state dictionary of compiled graphs, and thus the graphs can be reloaded for future use.
 ### Save 
 ```python
 class LinearGraph(flow.nn.Graph):
