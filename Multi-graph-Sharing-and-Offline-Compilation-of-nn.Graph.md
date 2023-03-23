@@ -22,7 +22,7 @@ class LinearGraph(flow.nn.Graph):
 ```python
 linear_g = LinearGraph()
 
-# x_with_shape0 and x_with_shape1 can have different shape
+# x_with_shape0 and x_with_shape1 can have different shapes
 linear_g(x_with_shape0)
 linear_g(x_with_shape1)
 ```
@@ -44,13 +44,13 @@ class LinearGraph(flow.nn.Graph):
 ```
 
 ## Save and load nn.Graph with dynamic input shape
-nn.Graph also supports saving and loading compiled graphs, and loading graphs can be executed directly without compiling.
+nn.Graph also supports saving and loading compiled graphs, and the loading can be executed directly without compiling. OneFlow's nn.Graph supports obtaining the state dictionary of compiled graphs, and thus the graphs can be reloaded for future use.
 ### Save 
 ```python
 class LinearGraph(flow.nn.Graph):
     @flow.nn.Graph.with_dynamic_input_shape()
     def __init__(self):
-        # [New]enable get runtime_state_dict
+        # [New] enable get runtime_state_dict
         super().__init__(enable_get_runtime_state_dict=True)
         self.my_linear = flow.nn.Linear(3, 8, False)
 
@@ -63,7 +63,7 @@ linear_g = LinearGraph()
 linear_g(x_with_shape0)
 linear_g(x_with_shape1)
 
-# [New]save graph (with dynamic input shape)
+# [New] save the compiled graph (with dynamic input shape)
 state_dict = linear_g.runtime_state_dict()
 flow.save(state_dict, filename)
 ```
@@ -73,7 +73,7 @@ flow.save(state_dict, filename)
 linear_g = LinearGraph()
 
 state_dict = flow.load(filename)
-# [New]load graph(with dynamic input shape)
+# [New] load the compiled graph (with dynamic input shape)
 linear_g.load_runtime_state_dict(state_dict)
 
 # call graph
