@@ -3,7 +3,7 @@ This topic introduces two problems encountered by multi-shape input (Multi-Resol
 ## Two problems and corresponding solutions
 When a stable diffusion task is actually deployed, it needs to support multi-shape inference. Currently, one graph for each shape is used to implement it. An actual user needs 9 types of inputs, corresponding to 9 graphs. There are two problems with using multiple graphs:
 
-### Optimization 1: Maximize CUDA memory
+### Optimization 1: Improve CUDA memory
 **Problem**: Constant folding of the newly generated tensor and no sharing between multiple graphs result in redundant overhead. 
 
 **Solution**: Multiple graphs with different input shapes but the same parameters share the pass-optimized graph and constant folded parameters. 
@@ -22,7 +22,7 @@ python3 diffusers/examples/text_to_image_graph_load.py
 
 > **Note**: Sorting the input shape from large to small to trigger graph compilation can make the memory-sharing effect of the activation part better and further reduce the memory.
 
-### Optimization 2:Reduce online compilation time
+### Optimization 2: Reduce online compilation time
 **Problem**: Multiple-graph compilation that started when the online service is launched takes a long time.
 
 **Solution**: Support offline compilation and save the runtime state such as the execution plan after graph compilation. After compiling once, all online services can load the compilation results and use them. 
