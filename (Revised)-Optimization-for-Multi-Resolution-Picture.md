@@ -44,11 +44,11 @@ The cached compilation results will be saved at this time.
 
 To load the graph and use:
 
-Execute `pipe.load_graph(graph_save_path, compile_unet=True, compile_vae=True)`.
+* Execute `pipe.load_graph(graph_save_path, compile_unet=True, compile_vae=True)`.
 
 The previously saved cache will be restored. In this way, the previously saved graph is loaded into the graph cache of the pipe, and when the pipe is called for inference later, it will hit the cache of the graph, thus avoiding compilation.
 
-> **Note**: You can run through to verify this feature: https://github.com/Oneflow-Inc/diffusers/blob/main/examples/text_to_image_graph_load.py
+> **Note**: You can run through to verify this feature: https://github.com/Oneflow-Inc/diffusers/blob/main/examples/text_to_image_graph_load.py.
 
 ## Optimization Significance
 For problem 1 mentioned above, the compilation of each graph whose input is different but otherwise the same will perform constant folding, which will calculate the constants that have nothing to do with the input at compile time. Therefore, it is unnecessary to calculate them repeatedly at runtime. The problem is that a new tensor will be generated, and each graph generating its own new tensor will lead to redundancy between multiple graphs. For the 9 kinds of inputs of stable diffusion, enabling sharing can save nearly half of the video memory overhead, and save 28% of the compilation time for each graph.
