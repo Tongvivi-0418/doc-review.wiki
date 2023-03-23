@@ -5,8 +5,7 @@ OneFlow's nn.Graph supports enabling dynamic input shape by using the with_dynam
 
 nn.Graph can recompile each new shape size and the compiled result is cached, and the compiled result can be directly reused when the same shape is inputted. Multiple cached compiled graphs support memory sharing. The default number of cached graphs is 10, which can be configured via the size parameter.
 
-### Instructions for usage
-#### Define graph (with dynamic input shape) 
+### Define graph (with dynamic input shape) 
 ```python
 import oneflow as flow
 class LinearGraph(flow.nn.Graph):
@@ -19,7 +18,7 @@ class LinearGraph(flow.nn.Graph):
     def build(self, x):
         return self.my_linear(x)
 ```
-#### Initialize and call graph (with dynamic input shape) 
+### Initialize and call graph (with dynamic input shape) 
 ```python
 linear_g = LinearGraph()
 
@@ -28,7 +27,7 @@ linear_g(x_with_shape0)
 linear_g(x_with_shape1)
 ```
 
-#### Config cache size
+### Config cache size
 The multi-graph caching mechanism supports setting the cache size, and the default cache size is 10.
 
 ```python
@@ -46,7 +45,7 @@ class LinearGraph(flow.nn.Graph):
 
 ## Save and load nn.Graph with dynamic input shape
 nn.Graph also supports save and load compiled graphs, and loading graphs can be executed directly without compiling.
-#### Save 
+### Save 
 ```python
 class LinearGraph(flow.nn.Graph):
     @flow.nn.Graph.with_dynamic_input_shape()
@@ -69,7 +68,7 @@ state_dict = linear_g.runtime_state_dict()
 flow.save(state_dict, filename)
 ```
 
-#### Load 
+### Load 
 ```python
 linear_g = LinearGraph()
 
