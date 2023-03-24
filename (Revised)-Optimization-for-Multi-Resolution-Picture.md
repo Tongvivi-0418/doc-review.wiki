@@ -17,8 +17,8 @@ When a stable diffusion task is actually deployed, it needs to support multi-sha
 python3 diffusers/examples/text_to_image_graph_load.py
 ```
 3. Turn on `pipe.enable_graph_share_mem()`, and multiple graphs with different input shapes but the same parameters can share:
-- Compiled pass optimization results;
-- Constant folded parameters.
+    - Compiled pass optimization results;
+    - Constant folded parameters.
 
 > **Note**: Sorting the input shape from large to small to trigger graph compilation can make the memory-sharing effect of the activation part better and further reduce the memory.
 
