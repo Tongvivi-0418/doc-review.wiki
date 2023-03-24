@@ -1,4 +1,4 @@
-To reduce the redundant overhead caused by constant folding of newly generated tensor and shorten multi-graph compilation time, nn.Graph supports multi-graph sharing and offline compilation through dynamic input shape.
+To optimize CUDA memory and shorten online multi-graph compilation time, nn.Graph supports multi-graph sharing and offline compilation through dynamic input shape.
 
 ## Graph caching through dynamic input shape 
 OneFlow's nn.Graph supports enabling dynamic input shape by using the with_dynamic_input_shape() decorator. This allows nn.Graph to automatically determine the graph shape at runtime based on the size of the input tensor.
