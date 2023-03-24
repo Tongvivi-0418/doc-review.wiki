@@ -27,7 +27,7 @@ linear_g(x_with_shape0)
 linear_g(x_with_shape1)
 ```
 
-### Config cache size
+### Configure cache size
 The multi-graph caching mechanism supports setting the cache size, and the default cache size is 10.
 
 ```python
@@ -44,8 +44,8 @@ class LinearGraph(flow.nn.Graph):
 ```
 
 ## Save and load compiled graphs with dynamic input shape
-OneFlow's nn.Graph also supports saving and loading compiled graphs, and the loading can be executed directly without compiling. This makes it possible to obtain the state dictionary of compiled graphs, and thus the graphs can be reloaded for future use.
-### Save 
+OneFlow's nn.Graph supports saving and loading compiled graphs, and the loading can be executed directly without compiling. This makes it possible to obtain the state dictionary of compiled graphs, and thus the graphs can be reloaded for future use.
+### Save compiled graphs
 ```python
 class LinearGraph(flow.nn.Graph):
     @flow.nn.Graph.with_dynamic_input_shape()
@@ -68,7 +68,7 @@ state_dict = linear_g.runtime_state_dict()
 flow.save(state_dict, filename)
 ```
 
-### Load 
+### Load compiled graphs
 ```python
 linear_g = LinearGraph()
 
